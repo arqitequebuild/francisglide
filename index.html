@@ -842,5 +842,12 @@
   </footer>
 
   <script src="script.js" defer></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const fy = document.getElementById('footer-year');
+      const y = new Date().getFullYear();
+      if (fy) fy.textContent = y > 2026 ? `2026–${y}` : '2026';
+    });
+  </script>
 </body>
 </html>
