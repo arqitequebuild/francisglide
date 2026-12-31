@@ -233,7 +233,7 @@ p {
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.25rem;
   font-family: var(--font-display);
   font-size: 1.35rem;
   font-weight: 800;
@@ -244,11 +244,15 @@ p {
 }
 
 .wordmark-mark {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  background-color: var(--ink-primary);
-  border-bottom: 3px solid var(--signal-amber);
+  display: block;
+  height: 28px;
+  width: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  flex-shrink: 0;
+  mix-blend-mode: screen;
+  filter: contrast(1.06);
+  opacity: 0.94;
 }
 
 .primary-nav {
@@ -624,10 +628,6 @@ p {
 
 .section-archive {
   background-color: var(--bg-surface);
-}
-
-.section-channels {
-  background-color: var(--bg-void);
 }
 
 .section-dispatch {
@@ -1592,79 +1592,7 @@ p {
 }
 
 /* ==========================================================================
-   SECTION 4: SOCIAL HUB
-   ========================================================================== */
-.channels-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--rule-strong);
-  border-left: 1px solid var(--rule-strong);
-}
-
-.channel-item {
-  border-right: 1px solid var(--rule-strong);
-  border-bottom: 1px solid var(--rule-strong);
-}
-
-.channel-card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: 1.75rem 1.45rem;
-  background-color: var(--bg-surface);
-  transition: background-color var(--dur) var(--ease);
-}
-
-.channel-card:hover {
-  background-color: var(--bg-hover);
-}
-
-.channel-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 2.25rem;
-}
-
-.channel-arrow {
-  font-family: var(--font-mono);
-  font-size: 1.05rem;
-  color: var(--ink-secondary);
-  transition: transform var(--dur) var(--ease), color var(--dur) var(--ease);
-}
-
-.channel-card:hover .channel-arrow {
-  color: var(--signal-amber);
-  transform: translate(3px, -3px);
-}
-
-.channel-name {
-  font-family: var(--font-display);
-  font-size: 2.05rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  line-height: 1;
-  color: var(--ink-primary);
-  margin-bottom: 0.45rem;
-}
-
-.channel-handle {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--signal-amber);
-  letter-spacing: 0.04em;
-  margin-bottom: 1rem;
-}
-
-.channel-desc {
-  font-size: 0.9rem;
-  line-height: 1.52;
-  color: var(--ink-secondary);
-  margin-top: auto;
-}
-
-/* ==========================================================================
-   SECTION 5: SPONSOR & MEDIA DISPATCH FORM
+   SECTION 4: SPONSOR & MEDIA DISPATCH FORM
    ========================================================================== */
 .dispatch-layout {
   display: grid;
@@ -1919,7 +1847,7 @@ p {
 }
 
 /* ==========================================================================
-   SECTION 6: FOOTER
+   SECTION 5: FOOTER
    ========================================================================== */
 .site-footer {
   background-color: var(--bg-void);
@@ -1944,6 +1872,10 @@ p {
 
 .footer-wordmark {
   font-size: 1.2rem;
+}
+
+.footer-wordmark .wordmark-mark {
+  height: 25px;
 }
 
 .footer-links {
@@ -2004,10 +1936,6 @@ p {
 
   .blueprint-card:last-child {
     border-bottom: none;
-  }
-
-  .channels-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .archive-layout {
@@ -2186,14 +2114,6 @@ p {
     font-size: 0.66rem;
   }
 
-  .channels-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .channel-top {
-    margin-bottom: 1.5rem;
-  }
-
   .dispatch-brief,
   .dispatch-form-wrap {
     padding: 1.4rem 1.15rem;
@@ -2238,8 +2158,7 @@ p {
   }
 
   .video-facade:hover .video-poster,
-  .btn:hover .btn-arrow,
-  .channel-card:hover .channel-arrow {
+  .btn:hover .btn-arrow {
     transform: none;
   }
 }
